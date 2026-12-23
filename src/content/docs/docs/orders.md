@@ -14,7 +14,9 @@ description: Cómo preparar, enviar y cerrar órdenes, y cómo funcionan los lí
 | **Stop** | precio en el que aceptas la pérdida |
 | **Obj.** | precio en el que tomas la ganancia |
 
-`Enter` envía y `Esc` descarta. En una cuenta con dinero real se abre además una ventana de confirmación: `Enter` no la acepta, hay que pulsar `S`.
+`Enter` envía y `Esc` descarta. En una cuenta con dinero real se abre además una ventana de confirmación: `Enter` no la acepta, hay que pulsar `E`. No escucha durante el primer segundo y caduca a los 30.
+
+Los precios se escriben con punto o coma decimal: `1.1055` o `1,1055`. Si un número se puede leer de dos formas, como `1,105`, la orden no se envía y CandleTui te dice cuáles son.
 
 ## Calcular el tamaño con un porcentaje
 
@@ -28,7 +30,7 @@ La `×` de la cartera cierra la posición. Se puede cerrar aunque los límites h
 
 ## Límites de pérdida
 
-Cada cuenta puede tener un riesgo máximo por operación, una pérdida máxima por día y una total. Se comprueban antes de cada orden.
+Cada cuenta puede tener un riesgo máximo por operación, una pérdida máxima por día y una total. Se comprueban antes de cada orden. Con cualquiera de ellos puesto, **cada orden necesita un stop**.
 
 - El bloqueo llega **un poco antes** del límite: se guarda un 10 % de reserva para deslizamientos.
 - Si llegas al límite del día, el bloqueo dura hasta el día siguiente aunque te recuperes.

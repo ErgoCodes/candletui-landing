@@ -18,7 +18,7 @@ CandleTui is a trading terminal: charts, portfolio, order book and a chat that d
 ## What state it is in
 
 :::caution[Early version]
-This documentation describes version 0.4.6. **No connection has been tested with a real broker yet**, only with simulated servers that imitate their responses.
+This documentation describes version 0.5.0. **No connection has been tested with a real broker yet**, only with simulated servers that imitate their responses.
 :::
 
 You start on a simulated account, and real money is locked until you [pass a demo test](/en/docs/real-money/).

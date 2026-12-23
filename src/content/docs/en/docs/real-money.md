@@ -18,13 +18,13 @@ candletui account test practice
 `practice` is the name you gave your demo account. CandleTui:
 
 1. places a limit order, checks that it is visible and cancels it;
-2. buys a small size, with a stop and target if the broker supports them;
+2. buys the minimum size, with a stop and target if the broker supports them;
 3. checks that the position matches the request;
 4. closes it and looks for it in the history.
 
 You will see a `✓` per step. If something fails, real money stays locked: **check the broker's platform for anything left open**.
 
-To test with a specific symbol, add `--symbol EURUSD`.
+To test with a specific symbol, add `--symbol BTC/USD`.
 
 ## 2. Enable the account
 
@@ -40,7 +40,11 @@ CandleTui is a young program with no external audit. Start with minimum sizes.
 
 ## How long it lasts
 
-The test is valid for 90 days per type of broker: the MT5 one covers your other MT5 accounts, but not Alpaca. You also have to repeat it if a new version changes how orders are sent.
+The test is valid for 90 days per type of broker: the MT5 one covers your other MT5 accounts, but not Alpaca.
+
+It also goes by market. On Alpaca, stocks and crypto are tested separately; on Interactive Brokers, stocks and currencies. Choose the market with `--symbol`.
+
+You have to repeat it if a new version changes how orders are sent. **0.5.0 did: if you passed the test before, repeat it.** If it expires with something open, you can still close it.
 
 ## Funded accounts
 

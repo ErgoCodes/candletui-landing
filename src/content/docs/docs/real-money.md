@@ -18,13 +18,13 @@ candletui account test practica
 `practica` es el nombre que le diste a tu cuenta demo. CandleTui:
 
 1. pone una orden límite, comprueba que se ve y la cancela;
-2. compra una cantidad pequeña, con stop y objetivo si el bróker los admite;
+2. compra la cantidad mínima, con stop y objetivo si el bróker los admite;
 3. comprueba que la posición coincide con lo pedido;
 4. la cierra y la busca en el historial.
 
 Verás un `✓` por paso. Si algo falla, el dinero real sigue bloqueado: **mira en la plataforma del bróker si quedó algo abierto**.
 
-Si quieres probar con un símbolo concreto, añade `--symbol EURUSD`.
+Si quieres probar con un símbolo concreto, añade `--symbol BTC/USD`.
 
 ## 2. Activa la cuenta
 
@@ -40,7 +40,11 @@ CandleTui es un programa joven y sin auditoría externa. Empieza con cantidades 
 
 ## Cuánto dura
 
-La prueba vale 90 días por tipo de bróker: la de MT5 sirve para tus otras cuentas de MT5, pero no para Alpaca. También hay que repetirla si una versión nueva cambia cómo se envían las órdenes.
+La prueba vale 90 días por tipo de bróker: la de MT5 sirve para tus otras cuentas de MT5, pero no para Alpaca.
+
+También va por mercado. En Alpaca, acciones y cripto se prueban aparte; en Interactive Brokers, acciones y divisas. Elige el mercado con `--symbol`.
+
+Hay que repetirla si una versión nueva cambia cómo se envían las órdenes. **La 0.5.0 lo cambió: si pasaste la prueba antes, repítela.** Si caduca con algo abierto, puedes cerrarlo igual.
 
 ## Cuentas fondeadas
 
