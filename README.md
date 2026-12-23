@@ -16,13 +16,18 @@ Necesita Node 22.23.4 o posterior.
 - `src/components/copy.ts`: textos de la landing en los dos idiomas. `Landing.astro` los pinta.
 - `src/content/docs/docs/`: documentación en español. `src/content/docs/en/docs/`: la misma en inglés, con los mismos nombres de archivo.
 - `astro.config.mjs`: menú de la documentación.
-- `src/assets/es` y `src/assets/en`: capturas de la app.
+- `src/scripts/landing.ts`: las escenas animadas. Todo sale de la posición del scroll; ahí están los momentos de cada cuadro, la cámara y los textos.
+- `src/scripts/candles.json`: velas de la portada, en píxeles de la captura `a000`. Por eso el zoom acaba encajando con la app.
+- `src/assets/frames/{es,en}`: cuadros grabados de la app. `a000` a `a020`, el recorrido (1920 × 1120); `r000` a `r047`, la repetición, una vela por cuadro (solo el gráfico, 1280 × 866); `base`, la app entera detrás de la repetición.
+- `src/assets/{es,en}`: capturas de la documentación.
+
+Con «reducir movimiento», ahorro de datos o sin JavaScript no se anima nada: se ve el mismo recorrido con capturas fijas (`html` sin la clase `live`).
 
 ## Al publicar una versión de CandleTui
 
 1. Cambia `VERSION` en `copy.ts` y la versión citada en los dos `index.md` de la documentación.
 2. Revisa los comandos y las limitaciones contra el README y `SECURITY.md` de la app.
-3. Repite las capturas si cambió la interfaz: `candletui --source demo` en Kitty, a 1920 × 1120.
+3. Si cambió la interfaz, repite los cuadros y las capturas: `candletui --source demo` en Kitty, a 1920 × 1120. Si cambian las velas o el margen del gráfico, regenera también `candles.json`.
 
 Mientras el código de CandleTui sea privado, la landing y la página «Instalar» lo dicen. Quita esos avisos cuando se abra (`private` en `copy.ts` y la nota de los dos `install.md`).
 

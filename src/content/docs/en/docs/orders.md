@@ -14,7 +14,9 @@ description: How to prepare, send and close orders, and how loss limits work.
 | **Stop** | the price where you accept the loss |
 | **Target** | the price where you take the profit |
 
-`Enter` sends and `Esc` discards. On a real-money account a confirmation window also opens: `Enter` doesn't accept it, you must press `Y`.
+`Enter` sends and `Esc` discards. On a real-money account a confirmation window also opens: `Enter` doesn't accept it, you must press `E`. It ignores the first second and expires after 30.
+
+Prices can use a decimal point or comma: `1.1055` or `1,1055`. If a number can be read two ways, such as `1,105`, the order isn't sent and CandleTui tells you what they are.
 
 ## Work out the size from a percentage
 
@@ -28,7 +30,7 @@ The `×` in the portfolio closes the position. You can close even when limits ha
 
 ## Loss limits
 
-Each account can have a maximum risk per trade, a maximum loss per day and a maximum total loss. They are checked before every order.
+Each account can have a maximum risk per trade, a maximum loss per day and a maximum total loss. They are checked before every order. With any of them set, **every order needs a stop**.
 
 - The block arrives **slightly before** the limit: a 10% reserve is kept for slippage.
 - If you reach the daily limit, the block lasts until the next day even if you recover.

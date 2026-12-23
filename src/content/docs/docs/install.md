@@ -29,11 +29,12 @@ Si no quieres las conexiones de todos los brókers, elige qué incluir:
 | Comando | Incluye |
 |---|---|
 | `sh install.sh` | todo |
+| `sh install.sh mt5` | MetaTrader 5 |
 | `sh install.sh crypto` | Bybit y Binance |
 | `sh install.sh ibkr` | Interactive Brokers |
-| `sh install.sh none` | ninguno de esos tres |
+| `sh install.sh none` | ninguno de los anteriores |
 
-MetaTrader 5, cTrader y Alpaca van siempre incluidos.
+cTrader y Alpaca van siempre incluidos.
 
 ## Comprobar
 
