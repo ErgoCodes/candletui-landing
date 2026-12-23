@@ -1,0 +1,155 @@
+---
+import { getImage } from 'astro:assets';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/landing.css';
+import { copy } from './copy';
+
+const { lang } = Astro.props as { lang: 'es' | 'en' };
+const t = copy[lang];
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/*/*.png', { eager: true });
+const shots = await Promise.all(
+  t.shots.map(async (s) => {
+    const src = files[`../assets/${lang}/${s.id}.png`].default;
+    const img = await getImage({ src, format: 'webp', quality: 88, widths: [1280, 1920] });
+    return { ...s, img };
+  }),
+);
+const doc = (slug: string) => `${t.docs}${slug}/`;
+// Velas del fondo: x, mecha arriba, cuerpo arriba, cuerpo abajo, mecha abajo, sube
+const candles = [[20, 330, 350, 440, 470, 1], [90, 300, 335, 400, 450, 0], [160, 230, 260, 385, 410, 1], [230, 200, 235, 290, 330, 0], [300, 110, 150, 275, 300, 1], [370, 60, 90, 190, 240, 1], [440, 70, 105, 170, 220, 0], [510, 0, 30, 150, 180, 1]];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#2ecc71" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang={lang} href={t.home} />
+    <link rel="alternate" hreflang={t.other.lang} href={t.other.href} />
+  </head>
+  <body>
+    <div class="hero">
+      <header class="wrap">
+        <a class="brand" href={t.home}><img src="/favicon.svg" alt="" width="30" height="30" />CandleTui</a>
+        <nav aria-label={t.nav.label}>
+          <a href={t.docs}>{t.nav.docs}</a>
+          <a class="wide" href="#safety">{t.nav.safety}</a>
+          <a class="wide" href="#install">{t.nav.install}</a>
+          <a href={t.other.href} lang={t.other.lang} hreflang={t.other.lang}>{t.other.label}</a>
+        </nav>
+      </header>
+      <main id="top" class="wrap intro">
+        <svg class="candles" viewBox="0 0 560 480" aria-hidden="true">
+          {candles.map(([x, a, b, c, d, up]) => (
+            <g class={up ? 'up' : 'down'}>
+              <path d={`M${x + 22} ${a}V${b}M${x + 22} ${c}V${d}`} />
+              <rect x={x} y={b} width="44" height={c - b} />
+            </g>
+          ))}
+        </svg>
+        <h1>{t.h1}</h1>
+        <p class="lead">{t.lead}</p>
+        <p class="actions"><a class="btn" href="#install">{t.cta}</a><a class="more" href={t.docs}>{t.cta2}</a></p>
+        <p class="status">{t.status}</p>
+      </main>
+    </div>
+
+    <section class="tour wrap" aria-label={t.tour}>
+      <div class="tabs" role="tablist" aria-label={t.tour}>
+        {shots.map((s, i) => (
+          <button role="tab" id={`tab-${s.id}`} aria-controls={`shot-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.tab}</button>
+        ))}
+      </div>
+      {shots.map((s, i) => (
+        <figure role="tabpanel" id={`shot-${s.id}`} aria-labelledby={`tab-${s.id}`} hidden={i !== 0} class={s.id}>
+          <div class="screen">
+            <img src={s.img.src} srcset={s.img.srcSet.attribute} sizes="(max-width: 700px) 1080px, 1240px" width="1920" height="1120" alt={s.alt} loading={i ? 'lazy' : 'eager'} />
+          </div>
+          <figcaption>{s.text}</figcaption>
+        </figure>
+      ))}
+      <p class="note">{t.shotNote}</p>
+    </section>
+
+    <section class="wrap ask">
+      <h2>{t.ask.h2}</h2>
+      <div class="two">
+        <div><h3>{t.ask.a}</h3><ul class="chips">{t.ask.fast.map((x) => <li>{x}</li>)}</ul></div>
+        <div><h3>{t.ask.b}</h3><ul class="says">{t.ask.slow.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+      <p class="after">{t.ask.foot} <a href={doc('chat')}>{t.ask.link}</a></p>
+    </section>
+
+    <section class="keys">
+      <div class="wrap">
+        <h2>{t.keys.h2}</h2>
+        <ul>{t.keys.items.map((x, i) => <li><kbd>F{i + 1}</kbd>{x}</li>)}</ul>
+        <p class="after">{t.keys.text} <a href={doc('commands')}>{t.keys.link}</a></p>
+      </div>
+    </section>
+
+    <section class="safety" id="safety">
+      <div class="wrap">
+        <div class="head"><h2>{t.safety.h2}</h2><p>{t.safety.lead}</p></div>
+        <dl>{t.safety.items.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+        <p class="after"><strong>{t.safety.caveat}</strong> <a href={doc('security')}>{t.safety.link}</a></p>
+      </div>
+    </section>
+
+    <section class="wrap brokers">
+      <h2>{t.brokers.h2}</h2>
+      <p class="sub">{t.brokers.lead}</p>
+      <table>
+        <thead><tr>{t.brokers.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>{t.brokers.rows.map(([a, b, c]) => <tr><th scope="row">{a}</th><td data-l={t.brokers.cols[1]}>{b}</td><td data-l={t.brokers.cols[2]}>{c}</td></tr>)}</tbody>
+      </table>
+      <p class="after"><a href={doc('brokers')}>{t.brokers.link}</a></p>
+    </section>
+
+    <section class="install" id="install">
+      <div class="wrap two">
+        <div>
+          <h2>{t.install.h2}</h2>
+          <p>{t.install.need}</p>
+          <p><strong>{t.install.private}</strong></p>
+          <p><a href={doc('install')}>{t.install.link}</a></p>
+        </div>
+        <pre><code>{t.install.code}</code></pre>
+      </div>
+    </section>
+
+    <footer><div class="wrap">
+      <p>{t.foot}</p>
+      <nav aria-label="CandleTui"><a href={t.docs}>{t.nav.docs}</a><a href={doc('security')}>{t.nav.safety}</a><a href={t.other.href} lang={t.other.lang}>{t.other.label}</a></nav>
+    </div></footer>
+
+    <script>
+      const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+      const pick = (n: number, focus = false) => {
+        tabs.forEach((tab, i) => {
+          const on = i === n;
+          tab.setAttribute('aria-selected', String(on));
+          tab.tabIndex = on ? 0 : -1;
+          document.getElementById(tab.getAttribute('aria-controls')!)!.hidden = !on;
+        });
+        if (focus) tabs[n].focus();
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => pick(i));
+        tab.addEventListener('keydown', (e) => {
+          const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (to === undefined) return;
+          e.preventDefault();
+          pick((to + tabs.length) % tabs.length, true);
+        });
+      });
+    </script>
+  </body>
+</html>
