@@ -43,6 +43,10 @@ Crea claves sin permiso de retiro y limitadas a tu IP. Si sospechas algo, revóc
 - **A Anthropic u OpenAI**, según el agente, con cada mensaje: lo que escribes, el gráfico con tus dibujos, el nombre de la cuenta y si es real, tu patrimonio, tus límites, posiciones, órdenes pendientes y alertas. Si la IA lo consulta, también hasta 500 velas, una imagen del gráfico y tu diario, **con tus notas**. Para no enviarlo, no uses el chat.
 - **A tu bróker o a Binance:** las peticiones de precios y tus órdenes.
 
+## Qué mide este sitio web
+
+Esto es solo de la web, no de la aplicación. Usa Vercel Web Analytics y Speed Insights, sin cookies, para saber qué páginas se visitan y cuánto tardan en cargar. Vercel registra la página, de dónde vienes, tu ubicación aproximada, y el navegador, el sistema, el tipo de dispositivo y la velocidad de red. Para contar visitantes usa un identificador que cambia cada 24 horas.
+
 ## Dónde guarda tus datos
 
 | Carpeta | Contenido |
