@@ -10,7 +10,7 @@ export const copy = {
     h1: 'Gráficos, órdenes y un chat que mueve el gráfico, en tu terminal',
     lead: 'CandleTui usa el Claude Code o Codex que ya tienes instalado, con tu sesión y sin API key. Empiezas con una cuenta simulada.',
     cta: 'Instalar CandleTui', cta2: 'Leer la documentación',
-    status: `Versión temprana, ${VERSION}: los brókers solo se han probado con servidores simulados.`,
+    status: `Versión temprana, ${VERSION}: Alpaca ya se ha probado con una cuenta demo, sin dinero real. Ningún otro bróker ha completado todavía la prueba en demo.`,
     tour: 'Recorrido por la aplicación',
     stage: 'Un gráfico de velas gigantes que se aleja hasta convertirse en CandleTui funcionando',
     steps: [
@@ -52,7 +52,7 @@ export const copy = {
       rows: [
         ['MetaTrader 5', 'MT5 abierto y el puente'],
         ['cTrader', 'Aplicación y token de Open API'],
-        ['Alpaca', 'Clave y secreto'],
+        ['Alpaca', 'Clave y secreto. Probado en demo'],
         ['Bybit', 'Clave de futuros USDT'],
         ['Binance', 'Clave de futuros USDT'],
         ['Interactive Brokers', 'TWS o Gateway abierto'],
@@ -76,7 +76,7 @@ export const copy = {
     h1: 'Charts, orders and a chat that moves the chart, in your terminal',
     lead: 'CandleTui uses the Claude Code or Codex you already have installed, with your sign-in and no API key. You start on a simulated account.',
     cta: 'Install CandleTui', cta2: 'Read the documentation',
-    status: `Early version, ${VERSION}: brokers have only been tested against simulated servers.`,
+    status: `Early version, ${VERSION}: Alpaca has now been tested with a demo account, not with real money. No other broker has completed the demo test yet.`,
     tour: 'Tour of the app',
     stage: 'A chart of giant candles that zooms out until it becomes CandleTui running',
     steps: [
@@ -118,7 +118,7 @@ export const copy = {
       rows: [
         ['MetaTrader 5', 'MT5 open and the bridge'],
         ['cTrader', 'Open API application and token'],
-        ['Alpaca', 'Key and secret'],
+        ['Alpaca', 'Key and secret. Tested on demo'],
         ['Bybit', 'USDT futures key'],
         ['Binance', 'USDT futures key'],
         ['Interactive Brokers', 'TWS or Gateway open'],

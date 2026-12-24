@@ -4,7 +4,7 @@ description: How to add an account and what each broker needs.
 ---
 
 :::caution
-None of these connections has been tested against the real broker yet, only against simulated servers. Always start with a demo account.
+Only Alpaca has completed the [demo test](/en/docs/real-money/): on a *paper* account and with `BTC/USD`. It has yet to be completed with Alpaca stocks and with the other brokers, and no connection has been tested with real money. Always start with a demo account.
 :::
 
 ## Add an account

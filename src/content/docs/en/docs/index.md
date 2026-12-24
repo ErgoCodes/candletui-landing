@@ -18,7 +18,7 @@ CandleTui is a trading terminal: charts, portfolio, order book and a chat that d
 ## What state it is in
 
 :::caution[Early version]
-This documentation describes version 0.5.0. **No connection has been tested with a real broker yet**, only with simulated servers that imitate their responses.
+This documentation describes version 0.5.0. **Alpaca is the only broker that has completed the [demo test](/en/docs/real-money/)**, on a *paper* account and with crypto. No connection has been tested with real money.
 :::
 
 You start on a simulated account, and real money is locked until you [pass a demo test](/en/docs/real-money/).
