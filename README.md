@@ -3,13 +3,13 @@
 Landing y documentación de [CandleTui](https://github.com/ErgoCodes/candletui), en español (`/`) e inglés (`/en/`). Es un sitio estático hecho con [Astro](https://astro.build) y [Starlight](https://starlight.astro.build).
 
 ```bash
-npm install
-npm run dev          # http://localhost:4321
-npm run build        # genera dist/
-npm run check:links  # después de build: comprueba enlaces internos y anclas
+pnpm install
+pnpm dev          # http://localhost:4321
+pnpm build        # genera dist/
+pnpm check:links  # después de build: comprueba enlaces internos y anclas
 ```
 
-Necesita Node 22.23.4 o posterior.
+Necesita Node 22.23.4 o posterior y pnpm. No uses npm: crearía un segundo archivo de versiones (`package-lock.json`).
 
 ## Dónde está cada cosa
 
@@ -33,4 +33,4 @@ Mientras el código de CandleTui sea privado, la landing y la página «Instalar
 
 ## Alojamiento
 
-Cualquier servicio de sitios estáticos: comando `npm run build`, carpeta `dist`. Define `SITE_URL` con el dominio para generar el sitemap.
+Cualquier servicio de sitios estáticos: comando `pnpm build`, carpeta `dist`. Define `SITE_URL` con el dominio para generar el sitemap.

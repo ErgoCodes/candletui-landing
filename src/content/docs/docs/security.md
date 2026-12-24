@@ -3,10 +3,6 @@ title: Seguridad y privacidad
 description: Qué garantiza CandleTui, qué no cubre, dónde guarda tus claves y qué datos salen de tu equipo.
 ---
 
-:::caution
-Esta revisión la hizo la misma IA que escribió el código. **No es una auditoría independiente** ni la sustituye.
-:::
-
 ## Lo que garantiza
 
 | Garantía | Cómo |

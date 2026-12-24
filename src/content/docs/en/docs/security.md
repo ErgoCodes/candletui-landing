@@ -3,10 +3,6 @@ title: Security and privacy
 description: What CandleTui guarantees, what it doesn't cover, where it keeps your keys and what data leaves your computer.
 ---
 
-:::caution
-This review was done by the same AI that wrote the code. **It is not an independent audit** and doesn't replace one.
-:::
-
 ## What it guarantees
 
 | Guarantee | How |
