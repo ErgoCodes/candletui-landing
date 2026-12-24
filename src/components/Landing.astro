@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/landing.css';
 import { copy } from './copy';
+import Metrics from './Metrics.astro';
 
 const { lang } = Astro.props as { lang: 'es' | 'en' };
 const t = copy[lang];
@@ -138,5 +139,6 @@ const doc = (slug: string) => `${t.docs}${slug}/`;
     <script>
       import '../scripts/landing';
     </script>
+    <Metrics />
   </body>
 </html>

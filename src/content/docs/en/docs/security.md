@@ -3,10 +3,6 @@ title: Security and privacy
 description: What CandleTui guarantees, what it doesn't cover, where it keeps your keys and what data leaves your computer.
 ---
 
-:::caution
-This review was done by the same AI that wrote the code. **It is not an independent audit** and doesn't replace one.
-:::
-
 ## What it guarantees
 
 | Guarantee | How |
@@ -46,6 +42,10 @@ Create keys without withdrawal permission and restricted to your IP. If you susp
 
 - **To Anthropic or OpenAI**, depending on the agent, with every message: what you type, the chart with your drawings, the account name and whether it is real, your equity, limits, positions, pending orders and alerts. If the AI looks them up, also up to 500 candles, an image of the chart and your journal, **including your notes**. To avoid sending it, don't use the chat.
 - **To your broker or Binance:** price requests and your orders.
+
+## What this website measures
+
+This is only about the website, not the app. It uses Vercel Web Analytics and Speed Insights, without cookies, to see which pages are visited and how long they take to load. Vercel records the page, where you came from, your approximate location, and your browser, system, device type and network speed. To count visitors it uses an identifier that changes every 24 hours.
 
 ## Where your data is stored
 

@@ -17,6 +17,7 @@ export default defineConfig({
         root: { label: 'Español', lang: 'es' },
         en: { label: 'English', lang: 'en' },
       },
+      components: { Footer: './src/components/DocsFooter.astro' },
       customCss: [
         '@fontsource-variable/inter',
         '@fontsource-variable/jetbrains-mono',
