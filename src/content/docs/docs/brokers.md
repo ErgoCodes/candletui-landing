@@ -4,7 +4,7 @@ description: Cómo añadir una cuenta y qué necesita cada bróker.
 ---
 
 :::caution
-Ninguna de estas conexiones se ha probado todavía contra el bróker real, solo contra servidores simulados. Empieza siempre por una cuenta demo.
+Solo Alpaca ha completado la [prueba en demo](/docs/real-money/): en una cuenta *paper* y con `BTC/USD`. Con acciones de Alpaca y con los demás brókers falta completarla, y ninguna conexión se ha probado con dinero real. Empieza siempre por una cuenta demo.
 :::
 
 ## Añadir una cuenta

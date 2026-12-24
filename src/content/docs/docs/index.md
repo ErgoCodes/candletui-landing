@@ -18,7 +18,7 @@ CandleTui es una terminal de trading: gráficos, cartera, libro de órdenes y un
 ## En qué estado está
 
 :::caution[Versión temprana]
-Esta documentación describe la versión 0.5.0. **Ninguna conexión se ha probado todavía con un bróker real**: solo con servidores simulados que imitan sus respuestas.
+Esta documentación describe la versión 0.5.0. **Alpaca es el único bróker que ha completado la [prueba en demo](/docs/real-money/)**, en una cuenta *paper* y con cripto. Ninguna conexión se ha probado con dinero real.
 :::
 
 Empiezas con una cuenta simulada, y el dinero real viene bloqueado hasta que [pases una prueba en demo](/docs/real-money/).
